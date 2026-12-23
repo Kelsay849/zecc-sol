@@ -1,4 +1,4 @@
-// Static snapshot of the ZEC Classic node API, captured 2026-12-23.
+// Static snapshot of the ZCash Classic node API, captured 2026-12-23.
 // Read-only GET requests are answered from /api-snapshot/snapshot.json so the mirror works without the live node.
 // Write requests (sending, mining submissions, faucet, bridge deposits) are not possible on a static host.
 (() => {
@@ -6,7 +6,7 @@
   let snapPromise = null;
   const load = () => snapPromise ??= realFetch('/api-snapshot/snapshot.json').then(r => r.json());
   const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
-  const OFFLINE = 'This is a static mirror: writing to the ledger needs the live ZEC Classic node.';
+  const OFFLINE = 'This is a static mirror: writing to the ledger needs the live ZCash Classic node.';
   window.fetch = async (input, init) => {
     const url = new URL(typeof input === 'string' ? input : input.url ?? String(input), location.href);
     if (url.origin !== location.origin || !url.pathname.startsWith('/api/')) return realFetch(input, init);

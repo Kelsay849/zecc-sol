@@ -92,21 +92,21 @@ setInterval(feed, 6000);
 
 // --- pages. Each returns a list of functions to refresh.
 const pages = {
-  '': ['ZEC Classic', () => {
-    app.innerHTML = `<div class="hero"><div class="wrap"><h1>ZEC<br><span>Classic</span></h1>
+  '': ['ZCash Classic', () => {
+    app.innerHTML = `<div class="hero"><div class="wrap"><h1>ZCash<br><span>Classic</span></h1>
       <p>A small ledger that runs on proof of work alone. Mine it with Equihash from a browser tab.</p>
       <div class="row"><a class="btn" href="/mine">${lab('mine', 'Start mining')}</a><a class="btn alt" href="/wallet">${lab('wallet', 'Open wallet')}</a></div></div></div>
       <div class="wrap"><div id="st"></div>
       <section class="block"><div class="head"><h2>Market caps</h2><span class="soft" id="asof"></span></div><div id="mk"></div></section>
       <section class="block"><div class="head"><h2>Latest blocks</h2><a href="/explorer">View all</a></div><div id="bl"></div></section>
       <section class="block"><div class="head"><h2>Written on chain</h2><a href="/wallet">Add a memo</a></div><div id="me"></div></section>
-      <section class="block two"><h2>Why Classic?</h2><div><p style="margin-top:0">Crosslink is a proposal to add a proof-of-stake finality layer to Zcash alongside its mining. ZEC Classic asks what it looks like to leave staking out.</p>
+      <section class="block two"><h2>Why Classic?</h2><div><p style="margin-top:0">Crosslink is a proposal to add a proof-of-stake finality layer to Zcash alongside its mining. ZCash Classic asks what it looks like to leave staking out.</p>
       <p>It keeps Equihash, a 21 million cap and 2.5 minute blocks on a separate new ledger with one node. There is no staking, premine or developer share.</p><a href="/docs">How it works and what it lacks</a></div></section></div>`;
     const mk = live('mk', async () => {
       const m = await api('markets'), t = m.token, base = t?.cap;
       $('#asof').textContent = m.asOf ? 'USD, ' + new Date(m.asOf).toISOString().slice(11, 16) + ' UTC' : '';
       const r = (n, s, p, c, cap) => `<tr><td>${esc(n)} <span class="soft">${esc(s)}</span></td><td class="right">${usd(p)}</td><td class="right">${c == null ? 'n/a' : (c > 0 ? '+' : '') + c.toFixed(1) + '%'}</td><td class="right">${usd(cap)}</td><td class="right">${base && cap ? (cap / base).toLocaleString('en-US', { maximumFractionDigits: cap / base < 10 ? 1 : 0 }) + '×' : 'n/a'}</td></tr>`;
-      return `<div class="scroll"><table><thead><tr><th>Coin</th><th class="right">Price</th><th class="right">24h</th><th class="right">Market cap</th><th class="right">vs ${esc(cfg.ticker)}</th></tr></thead><tbody>${m.coins.map(c => r(c.name, c.symbol, c.price, c.change, c.cap)).join('')}${t ? r('ZEC Classic', cfg.ticker, t.price, t.change, t.cap) : `<tr><td>ZEC Classic <span class="soft">${esc(cfg.ticker)}</span></td><td colspan="4" class="right">${cfg.mint ? 'No market data yet' : 'TBA'}</td></tr>`}</tbody></table></div>`;
+      return `<div class="scroll"><table><thead><tr><th>Coin</th><th class="right">Price</th><th class="right">24h</th><th class="right">Market cap</th><th class="right">vs ${esc(cfg.ticker)}</th></tr></thead><tbody>${m.coins.map(c => r(c.name, c.symbol, c.price, c.change, c.cap)).join('')}${t ? r('ZCash Classic', cfg.ticker, t.price, t.change, t.cap) : `<tr><td>ZCash Classic <span class="soft">${esc(cfg.ticker)}</span></td><td colspan="4" class="right">${cfg.mint ? 'No market data yet' : 'TBA'}</td></tr>`}</tbody></table></div>`;
     });
     let n = 0;
     return [live('st', async () => stats(await api('status'))), live('bl', async () => blocksTable((await api('blocks')).slice(0, 6))),
@@ -150,11 +150,11 @@ const pages = {
       app.innerHTML = `<div class="wrap page"><div class="open"><div class="face"><img src="/seal.png" alt="" width="176" height="176"></div><div class="body"><h1>Your wallet</h1>
         <p class="lede">Hold, send and mine from this browser. No account or email needed.</p>
         <button class="btn wide" id="new">${lab('wallet', 'Create wallet')}</button>
-        <details><summary>I already have a key</summary><form id="imp"><label for="k">ZEC Classic private key, 64 characters</label><input id="k" class="mono" type="password" autocomplete="off">
+        <details><summary>I already have a key</summary><form id="imp"><label for="k">ZCash Classic private key, 64 characters</label><input id="k" class="mono" type="password" autocomplete="off">
         <button class="btn alt wide">${lab('key', 'Restore wallet')}</button><p class="soft">Never paste a Zcash or Solana key here.</p></form></details>
         <p class="soft keep">Your key is created on this device and never sent to the node. Back it up after creating the wallet.</p></div></div></div>`;
       $('#new').onclick = () => { useKey(C.newKey()); route(); };
-      $('#imp').onsubmit = e => { e.preventDefault(); try { const k = $('#k').value.trim().toLowerCase(); if (!/^[0-9a-f]{64}$/.test(k)) throw 0; useKey(k); route(); } catch { toast('That is not a valid ZEC Classic key'); } };
+      $('#imp').onsubmit = e => { e.preventDefault(); try { const k = $('#k').value.trim().toLowerCase(); if (!/^[0-9a-f]{64}$/.test(k)) throw 0; useKey(k); route(); } catch { toast('That is not a valid ZCash Classic key'); } };
       return;
     }
     app.innerHTML = `<div class="wrap page"><h1>Wallet</h1><div class="two"><div class="card"><span class="soft">Test coins on the Classic ledger</span><div class="big" id="bal">…</div><p id="tk"></p><div class="soft">Your address</div><p class="mono wrapany" style="margin-top:4px">${me}</p>
@@ -267,7 +267,7 @@ const pages = {
       <h3>Before you buy</h3><p>${cfg.bridge ? 'You can <a href="/bridge">bridge the token</a> to the Classic ledger and back. It stays separate from the mined test coins.' : 'There is no bridge.'} The token cannot be exchanged for mined coins or for ZEC, and it gives no claim on either. Tokens like this are highly volatile and can go to zero.</p></div>`;
   }],
   docs: ['Docs', () => {
-    app.innerHTML = `<div class="wrap page"><h1>Docs</h1><p class="lede">ZEC Classic is a new ledger written for this project. It is not a fork of Zcash's code or its balances.</p>
+    app.innerHTML = `<div class="wrap page"><h1>Docs</h1><p class="lede">ZCash Classic is a new ledger written for this project. It is not a fork of Zcash's code or its balances.</p>
       <dl><dt>Mining</dt><dd>Equihash 48,5, the small parameter set Zcash uses for regression testing. Zcash mainnet uses 200,9.</dd><dt>Block time</dt><dd>2.5 minutes, adjusted every block</dd><dt>Reward</dt><dd>12.5 coins, halving every 840,000 blocks</dd><dt>Supply</dt><dd>21,000,000 maximum, no premine</dd><dt>Signatures</dt><dd>secp256k1 ECDSA over unspent outputs</dd><dt>Addresses</dt><dd>Start with zc. They are not Zcash addresses, so never send ZEC to one.</dd></dl>
       <h3>What it lacks</h3><p>There are no shielded transactions. Every amount, address and memo is public.</p><p>One operator runs the only node. That node also mines, funds the faucet with what it earns, and could halt or reset the ledger. The code has not been audited.</p>
       <h3>Bridge</h3><p>${cfg.bridge ? '' : 'The bridge is not open yet. '}Tokens sent to escrow on Solana are credited one for one on Classic as a separate asset. Withdrawing destroys them on Classic and releases the same amount from escrow. Mined coins cannot be withdrawn.</p><p>One operator holds the only escrow key. If that key is stolen or lost, bridged tokens can be lost too.</p>
@@ -279,7 +279,7 @@ let refreshers = [], seq = 0;
 async function route() {
   const my = ++seq, [, name = '', arg = ''] = location.pathname.split('/'), p = Object.hasOwn(pages, name) ? pages[name] : null;
   refreshers = [];
-  document.title = !name ? 'ZEC Classic' : (p ? p[0] : 'Not found') + ' | ZEC Classic';
+  document.title = !name ? 'ZCash Classic' : (p ? p[0] : 'Not found') + ' | ZCash Classic';
   document.querySelectorAll('nav a').forEach(a => a.getAttribute('href') === '/' + name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   try { if (!p) throw new Error('Not found'); const r = await p[1](arg); if (my === seq) refreshers = r || []; }
   catch (e) { if (my === seq) app.innerHTML = `<div class="wrap page"><h1>${esc(e.message)}</h1><p><a href="/explorer">Go to the explorer</a></p></div>`; }
